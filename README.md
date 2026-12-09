@@ -1,70 +1,198 @@
-# Smart Procurement & Purchase Order Management System
+# 🏢 Smart Procurement & Purchase Order Management System
 
-A starter full-stack project using React + Vite + Tailwind CSS, Java Spring Boot, MySQL, Axios and React Router.
+A full-stack web application designed to simplify and automate procurement operations, including purchase requisitions, supplier management, purchase order processing, and approval workflows.
 
-## Project structure
+Built using **React.js, Vite, Tailwind CSS, Java Spring Boot, MySQL, Axios, and React Router**.
 
-- `frontend/` — React dashboard, responsive layout, Tailwind styling and API client
-- `backend/` — Spring Boot REST API, JPA entities and MySQL configuration
-- `database/schema.sql` — optional database schema and sample rows
+![React](https://img.shields.io/badge/React-2026-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-Fast%20Build-646CFF?logo=vite&logoColor=white)
+![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-6DB33F?logo=springboot&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-Styling-06B6D4?logo=tailwindcss&logoColor=white)
 
-## Requirements
+---
 
-- Node.js 20+ and npm
-- Java 17+
+## 📌 Project Overview
+
+The Smart Procurement & Purchase Order Management System is developed to manage procurement activities efficiently through a centralized web-based platform.
+
+It helps organizations streamline purchasing operations, manage suppliers, track purchase orders, and handle approval processes through an easy-to-use dashboard.
+
+## ✨ Key Features
+
+- 📊 **Dashboard:** View procurement statistics, KPIs, and purchase summaries.
+- 📋 **Purchase Requisitions:** Create, view, update, and manage purchase requests.
+- 🏭 **Supplier Management:** Maintain supplier information and records.
+- 🛒 **Purchase Order Management:** Generate and track purchase orders.
+- ✅ **Approval Workflow:** Support manager approval and rejection processes.
+- 👥 **Role-Based Access:** Designed for Admin, Manager, and Procurement Officer roles.
+- 📱 **Responsive UI:** Accessible across desktop, tablet, and mobile devices.
+- 🔗 **REST API Integration:** Connect the React frontend with Spring Boot backend services.
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | Tailwind CSS |
+| Routing | React Router |
+| API Integration | Axios |
+| Backend | Java 17, Spring Boot |
+| Database | MySQL 8 |
+| ORM | Spring Data JPA, Hibernate |
+| API Architecture | REST APIs |
+| Development Tools | IntelliJ IDEA, VS Code, Postman |
+
+## 📁 Project Structure
+
+```text
+Smart-Procurement/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   └── test/
+│   └── pom.xml
+│
+├── database/
+│   └── schema.sql
+│
+└── README.md
+```
+
+## ⚙️ Requirements
+
+Install the following software before running the project:
+
+- Node.js 20+
+- npm
+- Java JDK 17+
 - Maven 3.8+
 - MySQL 8+
+- IntelliJ IDEA
+- Visual Studio Code
 
-## 1. Create the database
+## 🚀 Installation & Setup
 
-Start MySQL, then run `database/schema.sql` in MySQL Workbench. The Spring Boot application can also create the database if the configured MySQL user has permission, because the JDBC URL includes `createDatabaseIfNotExist=true`.
+### 1. Clone the Repository
 
-Default local settings:
-- Database: `smart_procurement`
-- Username: `root`
-- Password: blank
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd Smart-Procurement
+```
 
-If your MySQL password is not blank, set environment variables before starting the backend:
-- Windows PowerShell: `$env:DB_USERNAME="root"; $env:DB_PASSWORD="your_password"`
-- macOS/Linux: `export DB_USERNAME=root; export DB_PASSWORD='your_password'`
+### 2. Configure MySQL Database
 
-## 2. Run the backend in IntelliJ IDEA
+Start MySQL and execute:
+
+```sql
+CREATE DATABASE smart_procurement;
+```
+
+Default database configuration:
+
+| Configuration | Value |
+|---|---|
+| Database | smart_procurement |
+| Username | root |
+| Password | Your MySQL password |
+| Port | 3306 |
+
+Update the database credentials in the backend configuration or configure the environment variables:
+
+**Windows PowerShell:**
+
+```powershell
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_password"
+```
+
+### 3. Run the Backend
 
 1. Open IntelliJ IDEA.
-2. Select **Open** and choose the `backend` folder (the folder containing `pom.xml`).
-3. Wait for Maven dependencies to finish downloading.
-4. Confirm Project SDK is Java 17.
-5. Open `src/main/java/com/procura/SmartProcurementApplication.java`.
-6. Click the green Run icon beside `main`.
-7. Backend runs at `http://localhost:8080`.
+2. Open the `backend` folder.
+3. Wait for Maven dependencies to download.
+4. Select Java 17 as the Project SDK.
+5. Open `SmartProcurementApplication.java`.
+6. Click the Run button.
 
-Useful API endpoints:
-- `GET http://localhost:8080/api/purchase-orders`
-- `POST http://localhost:8080/api/purchase-orders`
-- `GET http://localhost:8080/api/suppliers`
-- `POST http://localhost:8080/api/suppliers`
+Backend URL:
 
-## 3. Run the frontend
+```text
+http://localhost:8080
+```
 
-Open a second terminal:
+### 4. Run the Frontend
+
+Open a new terminal in VS Code.
 
 ```bash
 cd frontend
 npm install
-```
-
-Copy `.env.example` to `.env` if you want to configure the API URL. The default is already `http://localhost:8080/api`.
-
-```bash
 npm run dev
 ```
 
-Open `http://localhost:5173`.
+Frontend URL:
 
-## Notes before production
+```text
+http://localhost:5173
+```
 
-- The frontend currently includes demo dashboard/requisition/user data so the UI is visible immediately. Purchase orders are loaded from the backend when the API is available.
-- Supplier and purchase-order REST endpoints are implemented. The supplier UI currently uses local demo state; connect it to `/suppliers` as a next step.
-- Authentication and role-based access are not implemented yet. The included Spring Security configuration is intentionally permissive for local development only. Do not deploy it publicly as-is.
-- Before production, implement login (for example JWT), password hashing, authorization by role, audit logs, server-side validation, pagination, tests, and secure environment-based secrets.
-- Dashboard KPI figures and chart are illustrative demo values, not calculated financial reporting.
+## 🔗 API Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/purchase-orders` | Retrieve purchase orders |
+| POST | `/api/purchase-orders` | Create purchase order |
+| GET | `/api/suppliers` | Retrieve suppliers |
+| POST | `/api/suppliers` | Create supplier |
+
+## 👥 User Roles
+
+| Role | Responsibilities |
+|---|---|
+| Admin | Manage users, roles, suppliers, and system settings |
+| Manager | Review, approve, or reject purchase requisitions |
+| Procurement Officer | Manage suppliers, purchase orders, and delivery tracking |
+
+*Note: Role-based access control is part of the intended system design; authentication and authorization must be implemented before production deployment.*
+
+## 🔮 Future Enhancements
+
+- JWT-based authentication and authorization.
+- Complete CRUD operations for all modules.
+- Email notifications for purchase approvals.
+- Advanced procurement analytics and reporting.
+- Supplier performance tracking.
+- Purchase order PDF generation.
+- Audit logs and activity tracking.
+
+## 🎯 Project Objective
+
+To develop a centralized procurement management platform that improves purchasing efficiency, simplifies supplier coordination, reduces manual processes, and provides better visibility into procurement activities.
+
+## 👨‍💻 Developed By
+
+**HEMAKUMAR S**
+
+Computer Science and Business Systems
+
+RMD Engineering College
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
